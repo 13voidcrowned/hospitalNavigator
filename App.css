@@ -1,0 +1,148 @@
+/* General Styles */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+  }
+  
+  .container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  
+  /* Navbar */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: white;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .logo-box {
+    width: 40px;
+    height: 40px;
+    background: #ddd;
+    border-radius: 5px;
+  }
+  
+  .brand {
+    font-size: 22px;
+    font-weight: bold;
+    color: #007bff;
+  }
+  
+  .nav-links {
+    display: flex;
+    gap: 15px;
+  }
+  
+  .nav-links a {
+    text-decoration: none;
+    font-weight: 500;
+    color: #333;
+  }
+  
+  .nav-links a:hover {
+    color: #007bff;
+  }
+  
+  /* Hero Section */
+  .hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 50px 20px;
+    background: linear-gradient(to right, #007bff, #00bfa5);
+    color: white;
+  }
+  
+  .hero-content {
+    max-width: 50%;
+  }
+  
+  .hero-content h1 {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 15px;
+  }
+  
+  .hero-content p {
+    font-size: 18px;
+    opacity: 0.9;
+  }
+  
+  /* Search Box */
+  .search-box {
+    position: relative;
+    margin-top: 20px;
+  }
+  
+  .search-box input {
+    width: 100%;
+    padding: 12px 40px;
+    border-radius: 5px;
+    border: none;
+    font-size: 16px;
+    color: #333;
+  }
+  
+  .search-icon {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    color: gray;
+  }
+  
+  /* Buttons */
+  .btn-group {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+  }
+  
+  .btn-primary {
+    padding: 12px 20px;
+    border: none;
+    background: white;
+    color: #007bff;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  
+  .btn-outline {
+    padding: 12px 20px;
+    border: 2px solid white;
+    background: transparent;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  
+  .btn-outline:hover {
+    background: white;
+    color: #007bff;
+  }
+  
+  /* Map Placeholder */
+  .map-container {
+    max-width: 40%;
+  }
+  
+  .map-placeholder {
+    width: 100%;
+    opacity: 0.5;
+  }
+  
