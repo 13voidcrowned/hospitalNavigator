@@ -5,13 +5,13 @@ body {
     background: #f4f4f4;
     width:100%;
   }
-  
+
   .container {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
   }
-  
+
   /* Navbar */
   .navbar {
     display: flex;
@@ -21,42 +21,61 @@ body {
     background: white;
     border-bottom: 1px solid #ddd;
   }
-  
+
   .logo {
     display: flex;
     align-items: center;
     margin-right:auto;
     gap: 10px;
   }
-  
+
   .logo-box {
     width: 40px;
     height: 40px;
     background: #ddd;
     border-radius: 5px;
   }
-  
+
   .brand {
     font-size: 22px;
     font-weight: bold;
-    color: #007bff;
+    color: #00bfa5;
   }
-  
+
   .nav-links {
     display: flex;
-    gap: 15px;
+    gap: 30px;
   }
-  
+
   .nav-links a {
     text-decoration: none;
     font-weight: 500;
     color: #333;
+    position: relative;
+    transition: color 0.3s ease;
   }
-  
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    right: 0;
+    background-color: #00bfa5;
+    transition: width 0.3s ease;
+  }
   .nav-links a:hover {
-    color: #007bff;
+    color: #00bfa5;
   }
-  
+
+  .nav-links a:hover::after {
+    width: 100%;
+    left: 0;
+    right: auto;
+  }
+
+
   /* Hero Section */
   .hero {
     display: flex;
@@ -67,28 +86,28 @@ body {
     background: linear-gradient(to right, #007bff, #00bfa5);
     color: white;
   }
-  
+
   .hero-content {
     max-width: 50%;
   }
-  
+
   .hero-content h1 {
     font-size: 36px;
     font-weight: bold;
     margin-bottom: 15px;
   }
-  
+
   .hero-content p {
     font-size: 18px;
     opacity: 0.9;
   }
-  
+
   /* Search Box */
   .search-box {
     position: relative;
     margin-top: 20px;
   }
-  
+
   .search-box input {
     width: 100%;
     padding: 12px 40px;
@@ -97,7 +116,7 @@ body {
     font-size: 16px;
     color: #333;
   }
-  
+
   .search-icon {
     position: absolute;
     top: 50%;
@@ -105,7 +124,7 @@ body {
     transform: translateY(-50%);
     color: gray;
   }
-  
+
   /* Buttons */
   .login{
     padding-left: 10px;
@@ -114,18 +133,19 @@ body {
     padding: 12px 20px;
     border: 2px solid white;
     /* background: transparent; */
-    background-color:#00bfa5;
+    background-color: #00bfa5;
     color: white;
     font-size: 16px;
     cursor: pointer;
     border-radius: 5px;
+    margin-left: 20px;
   }
   .btn-group {
     margin-top: 20px;
     display: flex;
     gap: 15px;
   }
-  
+
   .btn-primary {
     padding: 12px 20px;
     border: none;
@@ -135,7 +155,7 @@ body {
     cursor: pointer;
     border-radius: 5px;
   }
-  
+
   .btn-outline {
     padding: 12px 20px;
     border: 2px solid white;
@@ -145,17 +165,17 @@ body {
     cursor: pointer;
     border-radius: 5px;
   }
-  
+
   .btn-outline:hover {
     background: white;
     color: #007bff;
   }
-  
+
   /* Map Placeholder */
   .map-container {
     max-width: 40%;
   }
-  
+
   .map-placeholder {
     width: 100%;
     opacity: 0.5;
@@ -168,7 +188,7 @@ body {
   display:flex;
   flex-direction: column;
   width: 95%;
-  
+
 }
 
 .section-title {
@@ -182,26 +202,29 @@ body {
 
 /* Grid Layout */
 .destination-grid {
-  display:grid;
-  width:250px;
-  gap: 15px;
-  padding-top:10px;
-  justify-content:space-between;
-  align-items:center;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
-  margin-left:200px;
+        display: grid;
+        width: 100%;
+        gap: 15px;
+        padding-top: 0px;
+        justify-content: space-between;
+        align-items: center;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        margin: 5px auto;
 }
 
 /* Location Card */
 .location-card {
-  padding: 40px;
-  border-radius: 10px;
-  color: white;
-  text-align: center;
-  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s ease-in-out;
-  display:flex;
-  align-items: center;
+    padding: 20px 82px;
+    border-radius: 15px;
+    color: white;
+    text-align: center;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-around;
+    align-items: center;
+    flex-direction: column;
 }
 
 .location-card:hover {
@@ -243,4 +266,4 @@ p {
 
 .social-media a:hover {
   text-decoration: underline;
-} 
+}
