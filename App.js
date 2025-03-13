@@ -66,7 +66,7 @@ export default function Home() {
               <LocationCard icon="👶" title="Maternity" floor="2nd Floor" color="#ff66b2" />
               <LocationCard icon="💊" title="Pharmacy" floor="Ground Floor" color="#33cc33" />
               <LocationCard icon="☕" title="Cafeteria" floor="1st Floor" color="#ffcc00" />
-              <LocationCard icon="🔬" title="Laboratory" floor="Basement" color="#9933ff" />
+              <LocationCard icon="🔬" title="Laboratory" floor="Ground Floor" color="#9933ff" />
               <LocationCard icon="🧠" title="Neurology" floor="4th Floor" color="#6666ff" />
               <LocationCard icon="♿" title="Rehabilitation" floor="1st Floor" color="#33cccc" />
             </div>
