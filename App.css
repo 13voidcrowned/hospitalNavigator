@@ -3,6 +3,7 @@ body {
     margin: 0;
     font-family: Arial, sans-serif;
     background: #f4f4f4;
+    width:100%;
   }
   
   .container {
@@ -14,7 +15,7 @@ body {
   /* Navbar */
   .navbar {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
     padding: 15px 20px;
     background: white;
@@ -24,6 +25,7 @@ body {
   .logo {
     display: flex;
     align-items: center;
+    margin-right:auto;
     gap: 10px;
   }
   
@@ -105,6 +107,19 @@ body {
   }
   
   /* Buttons */
+  .login{
+    padding-left: 10px;
+  }
+  .login-btn{
+    padding: 12px 20px;
+    border: 2px solid white;
+    /* background: transparent; */
+    background-color:#00bfa5;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+  }
   .btn-group {
     margin-top: 20px;
     display: flex;
@@ -145,4 +160,87 @@ body {
     width: 100%;
     opacity: 0.5;
   }
+  /* Popular Destinations Section */
+.popular-destinations {
+  padding: 10px 20px;
+  background: #f8f9fa;
+  text-align: center;
+  display:flex;
+  flex-direction: column;
+  width: 95%;
   
+}
+
+.section-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  background: linear-gradient(to right, #007bff, #00bfa5);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Grid Layout */
+.destination-grid {
+  display:grid;
+  width:250px;
+  gap: 15px;
+  padding-top:10px;
+  justify-content:space-between;
+  align-items:center;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  margin-left:200px;
+}
+
+/* Location Card */
+.location-card {
+  padding: 40px;
+  border-radius: 10px;
+  color: white;
+  text-align: center;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
+  display:flex;
+  align-items: center;
+}
+
+.location-card:hover {
+  transform: scale(1.05);
+}
+
+.icon {
+  font-size: 23px;
+  display: block;
+  margin-bottom: 10px;
+}
+.floor{
+  display: flex;
+  justify-content: space-between;
+  color:rgb(7, 7, 7);
+}
+h3 {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+p {
+  font-size: 14px;
+}
+.footer {
+  background-color: #333;
+  color: white;
+  /* padding: 10px; */
+  /* padding-left: 50px; */
+  bottom: 0;
+  width: 100%;
+}
+
+.social-media a {
+  color: #fff;
+  margin: 0 10px;
+  text-decoration: none;
+}
+
+.social-media a:hover {
+  text-decoration: underline;
+} 
