@@ -77,16 +77,16 @@ export default function App() {
         </div>
       </main>
       <section className="popular-destinations">
-        <h2 className="section-title">Popular Destinations</h2>
+        <h2 className="section-title">Destinations</h2>
         <div className="destination-grid">
-          <LocationCard Icon={Ambulance} title="Emergency" floor="Ground Floor" color="#ff4d4d" />
+          <LocationCard Icon={Activity} title="ICU" floor="Fourth Floor" color="#33cc33" />
+          <LocationCard Icon={Flask} title="Laboratory" floor="Ground Floor" color="#9933ff" />
+          <LocationCard Icon={Wheelchair} title="Rehabilitation" floor="1st Floor" color="#33cccc" />
+          <LocationCard Icon={Brain} title="Neurology" floor="4th Floor" color="#6666ff" />
+          <LocationCard Icon={Coffee} title="Cafeteria" floor="1st Floor" color="#ffcc00" />
           <LocationCard Icon={HeartPulse} title="Cardiology" floor="3rd Floor" color="#4d79ff" />
           <LocationCard Icon={Baby} title="Maternity" floor="2nd Floor" color="#ff66b2" />
-          <LocationCard Icon={Activity} title="ICU" floor="Fourth Floor" color="#33cc33" />
-          <LocationCard Icon={Coffee} title="Cafeteria" floor="1st Floor" color="#ffcc00" />
-          <LocationCard Icon={Flask} title="Laboratory" floor="Ground Floor" color="#9933ff" />
-          <LocationCard Icon={Brain} title="Neurology" floor="4th Floor" color="#6666ff" />
-          <LocationCard Icon={Wheelchair} title="Rehabilitation" floor="1st Floor" color="#33cccc" />
+          <LocationCard Icon={Ambulance} title="Emergency Exit" floor="Ground Floor" color="#ff4d4d" />
         </div>
       </section>
       <footer className="footer">
@@ -107,4 +107,3 @@ export default function App() {
     </Router>
   )
 }
-
