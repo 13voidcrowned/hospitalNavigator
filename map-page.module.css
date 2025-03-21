@@ -1,0 +1,101 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f3f4f6;
+  }
+/* Hospital Page Styles */
+.hospital-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+    background-color: #f3f4f6;
+  }
+  
+  /* Header */
+  .hospital-container .header {
+    background: linear-gradient(135deg, #4f46e5, #3b82f6);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 10px;
+  }
+  
+  .hospital-container .header h1 {
+    font-size: 24px;
+    margin: 0;
+  }
+  
+  .hospital-container .header nav a {
+    margin-left: 15px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  
+  .hospital-container .header nav a:hover {
+    text-decoration: underline;
+  }
+  
+  /* Hero Section */
+  .hospital-container .hero {
+    background: linear-gradient(135deg, #22c1c3, #fdbb2d);
+    padding: 50px 20px;
+    text-align: center;
+    border-radius: 10px;
+    margin-top: 20px;
+    color: white;
+  }
+  
+  .hospital-container .hero h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+  
+  /* Button Styles */
+  .hospital-container button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    color: white;
+    transition: background 0.3s ease-in-out;
+  }
+  
+  .hospital-container button a {
+    text-decoration: none;
+    color: white;
+  }
+  
+  .hospital-container button:hover {
+    background: linear-gradient(135deg, #3b82f6, #60a5fa);
+  }
+  
+  /* Section Styles */
+  .hospital-container .section {
+    margin-top: 40px;
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Footer */
+  .hospital-container .footer {
+    background: linear-gradient(135deg, #333333, #444444);
+    color: white;
+    padding: 15px 20px;
+    text-align: center;
+    margin-top: 40px;
+    border-radius: 10px;
+  }
+  
+  .hospital-container .footer nav a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  
