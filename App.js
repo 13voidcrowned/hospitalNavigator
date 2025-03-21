@@ -18,6 +18,80 @@ import voice_search from "./assets/voice-search.svg";
 import { useState, useEffect, useRef } from "react";
 import { Menu } from "lucide-react";
 
+// Sample reviews data
+const reviews = [
+  {
+    name: "Jack",
+    username: "@jack",
+    body: "I've never seen anything like this before. It's amazing. I love it.",
+    img: "https://avatar.vercel.sh/jack",
+  },
+  {
+    name: "Jill",
+    username: "@jill",
+    body: "I don't know what to say. I'm speechless. This is amazing.",
+    img: "https://avatar.vercel.sh/jill",
+  },
+  {
+    name: "John",
+    username: "@john",
+    body: "I'm at a loss for words. This is amazing. I love it.",
+    img: "https://avatar.vercel.sh/john",
+  },
+  {
+    name: "Jane",
+    username: "@jane",
+    body: "I'm at a loss for words. This is amazing. I love it.",
+    img: "https://avatar.vercel.sh/jane",
+  },
+  {
+    name: "Jenny",
+    username: "@jenny",
+    body: "I'm at a loss for words. This is amazing. I love it.",
+    img: "https://avatar.vercel.sh/jenny",
+  },
+  {
+    name: "James",
+    username: "@james",
+    body: "I'm at a loss for words. This is amazing. I love it.",
+    img: "https://avatar.vercel.sh/james",
+  },
+];
+
+const firstRow = reviews.slice(0, reviews.length / 2);
+const secondRow = reviews.slice(reviews.length / 2);
+
+// Simple ReviewCard component
+const ReviewCard = ({ img, name, username, body }) => {
+  return (
+    <div className="review-card">
+      <div className="review-header">
+        <img className="review-avatar" src={img} alt={name} />
+        <div className="review-user">
+          <h4>{name}</h4>
+          <span>{username}</span>
+        </div>
+      </div>
+      <p className="review-body">{body}</p>
+    </div>
+  );
+};
+
+// Custom Marquee component
+const CustomMarquee = ({ children, direction = "left", speed = "slow" }) => {
+  const speedClass = speed === "fast" ? "marquee-fast" : "marquee-slow";
+  const directionClass = direction === "right" ? "marquee-reverse" : "";
+
+  return (
+    <div className={`marquee-container ${directionClass}`}>
+      <div className={`marquee-content ${speedClass}`}>
+        {children}
+        {children} {/* Duplicate content for seamless looping */}
+      </div>
+    </div>
+  );
+};
+
 function HomePage() {
   const LocationCard = ({ Icon, title, floor, color }) => {
     return (
@@ -319,6 +393,19 @@ function HomePage() {
             color="#ff4d4d"
           />
         </div>
+      </section>
+      <section className="reviews-section">
+        <h2 className="section-title">What Our Patients Say</h2>
+        <CustomMarquee direction="left" speed="slow">
+          {firstRow.map((review) => (
+            <ReviewCard key={review.username} {...review} />
+          ))}
+        </CustomMarquee>
+        <CustomMarquee direction="right" speed="slow">
+          {secondRow.map((review) => (
+            <ReviewCard key={review.username} {...review} />
+          ))}
+        </CustomMarquee>
       </section>
       <footer className="footer">
         <p>&copy; Made by KPGU Students</p>
