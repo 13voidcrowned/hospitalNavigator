@@ -14,6 +14,7 @@ import {
   ShipWheel as Wheelchair,
 } from "lucide-react";
 import LoginPage from "./login-page";
+import MapPage from "./map-page";
 import voice_search from "./assets/voice-search.svg";
 import { useState, useEffect, useRef } from "react";
 import { Menu } from "lucide-react";
@@ -131,6 +132,7 @@ function HomePage() {
   }, [isMenuOpen]);
 
   const hospitals = [
+    
     {
       name: "Sir Sayajirao General Hospital",
       address: "SSG Hospital Road, Karelibaug",
@@ -327,7 +329,10 @@ function HomePage() {
           </div>
 
           <div className="btn-group">
-            <button className="btn-primary">Start Navigation</button>
+            <Link to="/map">
+              <button className="btn-primary">Start Navigation</button>
+            </Link>
+            
             <button className="btn-outline">View Map</button>
           </div>
         </div>
@@ -424,7 +429,11 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />
+<<<<<<< Updated upstream:App.js
         <Route path="*" element={<HomePage />} />
+=======
+        <Route path="/map" element={<MapPage />} />
+>>>>>>> Stashed changes:src/App.js
       </Routes>
     </Router>
   );
