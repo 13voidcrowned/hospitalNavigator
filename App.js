@@ -16,8 +16,9 @@ import {
 import LoginPage from "./login-page";
 import voice_search from "./assets/voice-search.svg";
 import { useState, useEffect, useRef } from "react";
+import { Menu } from "lucide-react";
 
-export default function App() {
+function HomePage() {
   const LocationCard = ({ Icon, title, floor, color }) => {
     return (
       <div className="location-card" style={{ backgroundColor: color }}>
@@ -29,6 +30,31 @@ export default function App() {
       </div>
     );
   };
+
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [isListening, setIsListening] = useState(false);
+  const [showResults, setShowResults] = useState(false);
+  const searchInputRef = useRef(null);
+  const recognitionRef = useRef(null);
+
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen);
+  };
+
+  // Close menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (isMenuOpen && !event.target.closest('.navbar')) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isMenuOpen]);
 
   const hospitals = [
     {
@@ -92,12 +118,6 @@ export default function App() {
       ],
     },
   ];
-
-  const [searchQuery, setSearchQuery] = useState("");
-  const [isListening, setIsListening] = useState(false);
-  const [showResults, setShowResults] = useState(false);
-  const searchInputRef = useRef(null);
-  const recognitionRef = useRef(null);
 
   // Filter hospitals based on search query
   const filteredHospitals = hospitals.filter(
@@ -170,30 +190,27 @@ export default function App() {
     };
   }, [showResults]);
 
-  const HomePage = () => (
+  return (
     <div className="container">
       {/* Navigation Bar */}
-      <header className="navbar">
+      <nav className="navbar">
         <div className="logo">
           <div className="logo-box"></div>
           <span className="brand">MediNav</span>
         </div>
-
-        <nav className="nav-links">
-          {["Home", "Departments", "Facilities", "Help", "Contact"].map(
-            (item) => (
-              <a key={item} href="#">
-                {item}
-              </a>
-            )
-          )}
-        </nav>
-        <div className="login">
-          <Link to="/login">
-            <button className="login-btn">Login</button>
-          </Link>
+        <div className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
+          <Link to="/">Home</Link>
+          <Link to="/departments">Departments</Link>
+          <Link to="/facilities">Facilities</Link>
+          <Link to="/contact">Contact</Link>
         </div>
-      </header>
+        <Link to="/login" className="login-link">
+          <button className="login-btn">Login</button>
+        </Link>
+        <button className="menu-icon" onClick={toggleMenu} aria-label="Toggle menu">
+          <Menu size={24} />
+        </button>
+      </nav>
 
       {/* Main Content */}
       <main className="hero">
@@ -233,7 +250,6 @@ export default function App() {
                 ))}
               </ul>
             )}
-            {/* <img src={voice_search} alt="Voice Search" className="voice_search" /> */}
           </div>
 
           <div className="btn-group">
@@ -313,12 +329,15 @@ export default function App() {
       </footer>
     </div>
   );
+}
 
+export default function App() {
   return (
     <Router>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="*" element={<HomePage />} />
       </Routes>
     </Router>
   );
