@@ -32,6 +32,8 @@ const patientRoutes = require("./routes/patientRoutes");
 app.use("/api/patients", patientRoutes);
 const hospitalRoutes = require("./routes/hospitalRoutes");
 app.use("/api/hospitals", hospitalRoutes);
+const navigationRoutes = require("./routes/navigationRoutes");
+app.use("/api/navigations",navigationRoutes);
 // Start server
 app.listen(PORT, () => {
   console.log(`🚀 Server running on port ${PORT}`);
