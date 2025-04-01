@@ -18,6 +18,7 @@ import MapPage from "./map-page";
 import voice_search from "./assets/voice-search.svg";
 import { useState, useEffect, useRef } from "react";
 import { Menu } from "lucide-react";
+import MapComponent from "./map";
 
 // Sample reviews data
 const reviews = [
@@ -132,7 +133,7 @@ function HomePage() {
   }, [isMenuOpen]);
 
   const hospitals = [
-    
+
     {
       name: "Sir Sayajirao General Hospital",
       address: "SSG Hospital Road, Karelibaug",
@@ -327,23 +328,12 @@ function HomePage() {
               </ul>
             )}
           </div>
-
-          <div className="btn-group">
-            <Link to="/map">
-              <button className="btn-primary">Start Navigation</button>
-            </Link>
-            
-            <button className="btn-outline">View Map</button>
-          </div>
         </div>
 
         {/* Right Content - Map Placeholder */}
         <div className="map-container">
-          <img
-            src={icon || "/placeholder.svg"}
-            alt="Hospital Map"
-            className="map-placeholder"
-          />
+          {}
+          <MapComponent />
         </div>
       </main>
       <section className="popular-destinations">
@@ -429,11 +419,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />
-<<<<<<< Updated upstream:App.js
         <Route path="*" element={<HomePage />} />
-=======
-        <Route path="/map" element={<MapPage />} />
->>>>>>> Stashed changes:src/App.js
+        <Route path="/map" element={<MapComponent />} />
       </Routes>
     </Router>
   );
