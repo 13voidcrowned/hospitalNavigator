@@ -336,7 +336,7 @@ function HomePage() {
           <MapComponent />
         </div>
       </main>
-      <section className="popular-destinations">
+      {/* <section className="popular-destinations">
         <h2 className="section-title">Destinations</h2>
         <div className="destination-grid">
           <LocationCard
@@ -388,7 +388,7 @@ function HomePage() {
             color="#ff4d4d"
           />
         </div>
-      </section>
+      </section> */}
       <section className="reviews-section">
         <h2 className="section-title">What Our Patients Say</h2>
         <CustomMarquee direction="left" speed="slow">
