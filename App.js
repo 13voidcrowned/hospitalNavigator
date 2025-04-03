@@ -14,49 +14,73 @@ import {
   ShipWheel as Wheelchair,
 } from "lucide-react";
 import LoginPage from "./login-page";
-import MapPage from "./map-page";
+import MedicalFacilityFinder from "./MapPage";
 import voice_search from "./assets/voice-search.svg";
 import { useState, useEffect, useRef } from "react";
 import { Menu } from "lucide-react";
-import MapComponent from "./map";
+import HomeMapComponent from "./map";
 
 // Sample reviews data
 const reviews = [
   {
-    name: "Jack",
-    username: "@jack",
-    body: "I've never seen anything like this before. It's amazing. I love it.",
-    img: "https://avatar.vercel.sh/jack",
+    name: "Arjun",
+    username: "@arjun_r",
+    body: "This app made finding the cardiology department so easy! Highly recommend it.",
+    img: "https://avatar.vercel.sh/arjun",
   },
   {
-    name: "Jill",
-    username: "@jill",
-    body: "I don't know what to say. I'm speechless. This is amazing.",
-    img: "https://avatar.vercel.sh/jill",
+    name: "Priyanka",
+    username: "@priyanka_m",
+    body: "Navigating the hospital was a breeze with this tool. Saved me so much time!",
+    img: "https://avatar.vercel.sh/priyanka",
   },
   {
-    name: "John",
-    username: "@john",
-    body: "I'm at a loss for words. This is amazing. I love it.",
-    img: "https://avatar.vercel.sh/john",
+    name: "Rohan",
+    username: "@rohan_k",
+    body: "I was lost, but this system guided me straight to the lab. Amazing work!",
+    img: "https://avatar.vercel.sh/rohan",
   },
   {
-    name: "Jane",
-    username: "@jane",
-    body: "I'm at a loss for words. This is amazing. I love it.",
-    img: "https://avatar.vercel.sh/jane",
+    name: "Sneha",
+    username: "@sneha_t",
+    body: "The voice search feature is a game-changer. Found the ICU in seconds!",
+    img: "https://avatar.vercel.sh/sneha",
   },
   {
-    name: "Jenny",
-    username: "@jenny",
-    body: "I'm at a loss for words. This is amazing. I love it.",
-    img: "https://avatar.vercel.sh/jenny",
+    name: "Vikram",
+    username: "@vikram_w",
+    body: "I love how simple and intuitive this is. Made my visit stress-free.",
+    img: "https://avatar.vercel.sh/vikram",
   },
   {
-    name: "James",
-    username: "@james",
-    body: "I'm at a loss for words. This is amazing. I love it.",
-    img: "https://avatar.vercel.sh/james",
+    name: "Meera",
+    username: "@meera_s",
+    body: "No more wandering around! This app is a lifesaver for patients.",
+    img: "https://avatar.vercel.sh/meera",
+  },
+  {
+    name: "Aditya",
+    username: "@aditya_p",
+    body: "The map and directions are spot on. Best hospital tool I’ve used!",
+    img: "https://avatar.vercel.sh/aditya",
+  },
+  {
+    name: "Ananya",
+    username: "@ananya_l",
+    body: "I found the cafeteria and my doctor’s office so quickly. Fantastic app!",
+    img: "https://avatar.vercel.sh/ananya",
+  },
+  {
+    name: "Karan",
+    username: "@karan_j",
+    body: "This navigation system is brilliant. Took the hassle out of my visit.",
+    img: "https://avatar.vercel.sh/karan",
+  },
+  {
+    name: "Ayesha",
+    username: "@ayesha_h",
+    body: "Super helpful and easy to use. Every hospital needs this!",
+    img: "https://avatar.vercel.sh/ayesha",
   },
 ];
 
@@ -118,22 +142,17 @@ function HomePage() {
     setIsMenuOpen(!isMenuOpen);
   };
 
-  // Close menu when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (isMenuOpen && !event.target.closest('.navbar')) {
+      if (isMenuOpen && !event.target.closest(".navbar")) {
         setIsMenuOpen(false);
       }
     };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isMenuOpen]);
 
   const hospitals = [
-
     {
       name: "Sir Sayajirao General Hospital",
       address: "SSG Hospital Road, Karelibaug",
@@ -150,12 +169,7 @@ function HomePage() {
       state: "Gujarat",
       zipCode: "390008",
       phoneNumber: "+91-265-2790000",
-      specialties: [
-        "Cardiology",
-        "Neurology",
-        "Oncology",
-        "Emergency Medicine",
-      ],
+      specialties: ["Cardiology", "Neurology", "Oncology", "Emergency Medicine"],
     },
     {
       name: "Baroda Heart Institute and Research Center",
@@ -164,11 +178,7 @@ function HomePage() {
       state: "Gujarat",
       zipCode: "390016",
       phoneNumber: "+91-265-2285001",
-      specialties: [
-        "Cardiology",
-        "Cardiac Surgery",
-        "Interventional Cardiology",
-      ],
+      specialties: ["Cardiology", "Cardiac Surgery", "Interventional Cardiology"],
     },
     {
       name: "Sterling Hospital",
@@ -186,17 +196,10 @@ function HomePage() {
       state: "Gujarat",
       zipCode: "390012",
       phoneNumber: "+91-265-2350000",
-      specialties: [
-        "General Medicine",
-        "Surgery",
-        "Pediatrics",
-        "Orthopedics",
-        "Cardiology",
-      ],
+      specialties: ["General Medicine", "Surgery", "Pediatrics", "Orthopedics", "Cardiology"],
     },
   ];
 
-  // Filter hospitals based on search query
   const filteredHospitals = hospitals.filter(
     (hospital) =>
       hospital.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -207,11 +210,9 @@ function HomePage() {
       )
   );
 
-  // Voice recognition setup
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const SpeechRecognition =
-        window.SpeechRecognition || window.webkitSpeechRecognition;
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (SpeechRecognition) {
         recognitionRef.current = new SpeechRecognition();
         recognitionRef.current.continuous = false;
@@ -225,19 +226,11 @@ function HomePage() {
           setIsListening(false);
         };
 
-        recognitionRef.current.onerror = () => {
-          setIsListening(false);
-        };
-
-        recognitionRef.current.onend = () => {
-          setIsListening(false);
-        };
+        recognitionRef.current.onerror = () => setIsListening(false);
+        recognitionRef.current.onend = () => setIsListening(false);
       }
     }
-
-    return () => {
-      recognitionRef.current?.abort();
-    };
+    return () => recognitionRef.current?.abort();
   }, []);
 
   const toggleListening = () => {
@@ -250,32 +243,24 @@ function HomePage() {
     }
   };
 
-  // Hide results if clicked outside
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (
-        searchInputRef.current &&
-        !searchInputRef.current.contains(event.target)
-      ) {
+      if (searchInputRef.current && !searchInputRef.current.contains(event.target)) {
         setShowResults(false);
       }
     };
-
     document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [showResults]);
 
   return (
     <div className="container">
-      {/* Navigation Bar */}
       <nav className="navbar">
         <div className="logo">
           <div className="logo-box"></div>
           <span className="brand">MediNav</span>
         </div>
-        <div className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
+        <div className={`nav-links ${isMenuOpen ? "active" : ""}`}>
           <Link to="/">Home</Link>
           <Link to="/departments">Departments</Link>
           <Link to="/facilities">Facilities</Link>
@@ -289,15 +274,12 @@ function HomePage() {
         </button>
       </nav>
 
-      {/* Main Content */}
       <main className="hero">
         <div className="hero-content">
           <h1>Navigate Your Hospital Visit with Ease</h1>
           <p>
-            Find your way around our hospital with our indoor navigation system.
-            Locate departments, services, and amenities in seconds.
+            Find your way around our hospital with our indoor navigation system. Locate departments, services, and amenities in seconds.
           </p>
-
           <div className="search-box" ref={searchInputRef}>
             <Search className="search-icon" />
             <input
@@ -311,7 +293,6 @@ function HomePage() {
             <button onClick={toggleListening} className="mic-button">
               {isListening ? <MicOff /> : <Mic />}
             </button>
-
             {showResults && filteredHospitals.length > 0 && (
               <ul className="dropdown">
                 {filteredHospitals.map((hospital, index) => (
@@ -319,9 +300,7 @@ function HomePage() {
                     <MapPin />
                     <div>
                       <strong>{hospital.name}</strong>
-                      <p>
-                        {hospital.city}, {hospital.state}
-                      </p>
+                      <p>{hospital.city}, {hospital.state}</p>
                     </div>
                   </li>
                 ))}
@@ -329,66 +308,11 @@ function HomePage() {
             )}
           </div>
         </div>
-
-        {/* Right Content - Map Placeholder */}
         <div className="map-container">
-          {}
-          <MapComponent />
+          <HomeMapComponent />
         </div>
       </main>
-      {/* <section className="popular-destinations">
-        <h2 className="section-title">Destinations</h2>
-        <div className="destination-grid">
-          <LocationCard
-            Icon={Activity}
-            title="ICU"
-            floor="Fourth Floor"
-            color="#33cc33"
-          />
-          <LocationCard
-            Icon={Flask}
-            title="Laboratory"
-            floor="Ground Floor"
-            color="#9933ff"
-          />
-          <LocationCard
-            Icon={Wheelchair}
-            title="Rehabilitation"
-            floor="1st Floor"
-            color="#33cccc"
-          />
-          <LocationCard
-            Icon={Brain}
-            title="Neurology"
-            floor="4th Floor"
-            color="#6666ff"
-          />
-          <LocationCard
-            Icon={Coffee}
-            title="Cafeteria"
-            floor="1st Floor"
-            color="#ffcc00"
-          />
-          <LocationCard
-            Icon={HeartPulse}
-            title="Cardiology"
-            floor="3rd Floor"
-            color="#4d79ff"
-          />
-          <LocationCard
-            Icon={Baby}
-            title="Maternity"
-            floor="2nd Floor"
-            color="#ff66b2"
-          />
-          <LocationCard
-            Icon={Ambulance}
-            title="Emergency Exit"
-            floor="Ground Floor"
-            color="#ff4d4d"
-          />
-        </div>
-      </section> */}
+
       <section className="reviews-section">
         <h2 className="section-title">What Our Patients Say</h2>
         <CustomMarquee direction="left" speed="slow">
@@ -402,11 +326,11 @@ function HomePage() {
           ))}
         </CustomMarquee>
       </section>
+
       <footer className="footer">
         <p>&copy; Made by KPGU Students</p>
         <div className="social-media">
-          <a href="#facebook">Facebook</a> | <a href="#twitter">Twitter</a> |{" "}
-          <a href="#instagram">Instagram</a>
+          <a href="#facebook">Facebook</a> | <a href="#twitter">Twitter</a> | <a href="#instagram">Instagram</a>
         </div>
       </footer>
     </div>
@@ -419,8 +343,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/map" element={<MedicalFacilityFinder />} />
         <Route path="*" element={<HomePage />} />
-        <Route path="/map" element={<MapComponent />} />
       </Routes>
     </Router>
   );
