@@ -1,6 +1,28 @@
-# Getting Started with Create React App
+# MediNav hospital navigator
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Visitors can search the demo directory at `/` or `/map`. Each facility has a shareable `/map/:id` page. Facilities with a floor plan support room selection by name or by clicking a room.
+
+## Application structure
+
+```mermaid
+flowchart TD
+    Mount["index.js"] --> Router["App.js · routes and navigation"]
+    Router -->|Home and facilities| Directory["DirectoryPage.jsx"]
+    Router -->|Facility details| Facility["MapPage.jsx"]
+    Directory --> Search["HospitalSearch.jsx · text and voice input"]
+    Search -. optional .-> Speech["Browser speech recognition"]
+    Directory --> Data["directory.js · facility records and search"]
+    Facility --> Data
+    Data --> Rooms["roomsGroundFloor.json"]
+    Directory --> Street["map.js · street map"]
+    Facility --> Street
+    Facility --> Floor["maps/FloorPlan.jsx · indoor coordinates and room selection"]
+    Street --> Tiles["OpenStreetMap tiles"]
+    Street -->|Directory view only| Location["maps/LocationControl.jsx"]
+    Location -. user requests location .-> GPS["Browser geolocation"]
+```
+
+The root-level `login-page.jsx` and `map-page.jsx` files are older prototypes outside the active route tree. The routed facility detail page lives at `src/MapPage.jsx`.
 
 ## Available Scripts
 

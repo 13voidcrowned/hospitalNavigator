@@ -48,3 +48,26 @@ test("displays the accuracy of a location fix and releases its watch", () => {
   userEvent.click(screen.getByRole("button", { name: /stop locating/i }));
   expect(clearWatch).toHaveBeenCalledWith(0);
 });
+
+test("direct facility links open with Facilities marked as current", () => {
+  window.history.replaceState({}, "", "/map/vadodara-general-demo");
+  render(<App />);
+  expect(screen.getByRole("link", { name: "Facilities" })).toHaveAttribute("aria-current", "page");
+  expect(screen.getByRole("combobox", { name: "Find a room" })).toHaveValue("");
+});
+
+test("typing still filters the directory when voice search cannot start", () => {
+  window.SpeechRecognition = class {
+    start() { throw new Error("Microphone unavailable"); }
+  };
+  try {
+    render(<App />);
+    userEvent.click(screen.getByRole("button", { name: "Start voice search" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Voice search unavailable");
+    userEvent.type(screen.getByRole("searchbox"), "sunshine");
+    expect(screen.getByRole("link", { name: /sunshine global/i })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /vadodara general/i })).toBeNull();
+  } finally {
+    delete window.SpeechRecognition;
+  }
+});
