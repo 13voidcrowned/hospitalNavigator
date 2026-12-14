@@ -23,3 +23,5 @@ small { line-height: 1.5; }
 .locate { position: absolute; right: .6rem; top: .6rem; z-index: 800; max-width: 60%; background: white; border-radius: .4rem; }
 .locate small:not(:empty) { padding: .5rem; }
 @media (max-width: 720px) { .directory { grid-template-columns: 1fr; } }
+
+nav a[aria-current="page"] { font-weight: 700; text-underline-offset: .2em; }
